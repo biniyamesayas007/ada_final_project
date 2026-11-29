@@ -7,7 +7,7 @@
 
 # 0. Packages -----------------------------------------------------------------
 
-required_packages <- c("readr", "dplyr", "tidyr", "splines", "broom", "tibble")
+required_packages <- c("readr", "dplyr", "tidyr", "splines", "broom", "tibble","rlang")
 
 missing_packages <- required_packages[
   !vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)
@@ -26,6 +26,7 @@ library(tidyr)
 library(splines)
 library(broom)
 library(tibble)
+library(rlang)
 
 dir.create("results", showWarnings = FALSE, recursive = TRUE)
 
@@ -85,8 +86,8 @@ analysis_seer$sex <- factor(
   levels = c("Female", "Male")
 )
 
-analysis_seer$age_numeric <- as.numeric(
-  sub(" years", "", analysis_seer$age)
+analysis_seer$age_numeric <- suppressWarnings(
+  as.numeric(sub(" years", "", analysis_seer$age))
 )
 
 analysis_seer$age_90plus <- ifelse(
