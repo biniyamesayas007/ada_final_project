@@ -1,6 +1,6 @@
 # Data access and local setup
 
-The individual-level SEER case listing is not included in this repository because SEER data are subject to data-use restrictions. Do not commit or upload the case-level export to GitHub.
+The individual-level SEER case listing is not included in this repository because SEER data are subject to data-use restrictions.
 
 ## Required input file
 
@@ -20,6 +20,6 @@ The file should have no header row and should contain these nine fields in this 
 8. Behavior
 9. Sequence number
 
-The R script assigns column names during import. Do not add or remove columns unless you also update the import code and data dictionary.
+The R script assigns column names during import. If you add or remove columns, update the import code and data dictionary to match.
 
 See `../documentation/seer_stat_selection_criteria.md` for the cohort selection summary.
