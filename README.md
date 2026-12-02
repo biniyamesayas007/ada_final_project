@@ -6,7 +6,7 @@ This repository contains the R analysis code and supporting documentation for a 
 
 The analysis uses Surveillance, Epidemiology, and End Results (SEER) Research Plus data accessed through SEER*Stat. The primary outcome is advanced-stage disease (regional or distant) versus localized disease at diagnosis. The primary exposure is race/ethnicity, with non-Hispanic White patients as the reference group.
 
-This project was completed for the ADA final project.
+This project was completed for the Advanced Data Analysis (ADA) final project.
 
 ## Files Included
 
@@ -35,10 +35,11 @@ The exported file is expected to contain nine tab-delimited fields and no header
 - Derives age, diagnosis period, and age categories.
 - Produces descriptive statistics by race/ethnicity and chi-square tests.
 - Fits crude and adjusted logistic regression models.
-- Uses a natural spline with four degrees of freedom for age in adjusted models.
+- Models age as a continuous linear variable in the adjusted logistic regression models.
+- Adjusts the primary regression model for age, sex, and diagnosis year.
 - Tests race/ethnicity interactions with sex and diagnosis period using likelihood-ratio tests.
-- Fits sex-stratified adjusted models.
-- Performs sensitivity analyses excluding 2020 and restricting to histology code 8500.
+- Fits sex-stratified adjusted models to examine race/ethnicity associations separately among women and men.
+- Performs sensitivity analyses excluding 2020 diagnoses and restricting the sample to histology code 8500.
 - Exports analysis tables as CSV files and prints cohort verification counts.
 
 ## How to Run the Code
@@ -49,7 +50,7 @@ The exported file is expected to contain nine tab-delimited fields and no header
 4. Install the required R packages if they are not already installed:
 
    ```r
-   install.packages(c("readr", "dplyr", "tidyr", "splines", "broom", "tibble"))
+   install.packages(c("readr", "dplyr", "tidyr", "broom", "tibble"))
    ```
 
 5. Open `analysis/seer_pancreatic_cancer_analysis.R` in RStudio and run the script from top to bottom.
@@ -59,16 +60,21 @@ The script uses a relative data path so it can be run from the repository root. 
 
 ## Key Analysis Notes
 
-- The final analytic cohort in the current analysis contains 117,094 records.
-- The outcome and race/ethnicity and sex variables had no missing values in the imported analytic file.
-- Age 90+ is top-coded and assigned a value of 90 for the spline model.
-- The adjusted models include age, sex, and diagnosis year.
+- The final analytic cohort contains 117,094 records.
+- The outcome, race/ethnicity, and sex variables had no missing values in the imported analytic file.
+- Age was modeled as a continuous linear variable in the adjusted regression models. Age 90 years and older was top-coded and assigned a value of 90.
+- Diagnosis year was included as a continuous adjustment variable.
+- The primary outcome was advanced-stage diagnosis, defined as regional or distant disease, compared with localized disease.
+- Non-Hispanic White patients served as the reference group for race/ethnicity comparisons.
+- The overall association between race/ethnicity and stage at diagnosis was evaluated using a likelihood-ratio test.
+- Race-by-sex and race-by-period interactions were examined to assess potential effect modification.
+- Sensitivity analyses evaluated whether findings changed after excluding 2020 diagnoses and restricting the sample to histology code 8500.
+- Histology code 8500 represents a narrower histology subgroup and should not be described as representing all exocrine adenocarcinomas.
 - Odds ratios describe associations and should not be interpreted as causal effects.
-- Histology code 8500 is a narrower histology sensitivity restriction; it should not be described as representing all exocrine adenocarcinomas.
-- The SEER*Stat sequence selection included “One primary only” and “First of two or more primaries.” Review this selection against the final study protocol before describing the cohort as exclusively first-primary cases.
+- The SEER*Stat sequence selection included “One primary only” and “First of two or more primaries.” The cohort should not be described as exclusively first-primary cancers.
 
 ## Author
 
 - **Name:** Biniyam Esayas Dana
-- **Course:** ADA Final Project
-- **Date:** November 2026
+- **Course:** Advanced Data Analysis (ADA)
+- **Date:** December 2026
