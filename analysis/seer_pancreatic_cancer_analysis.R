@@ -7,7 +7,7 @@
 
 # 0. Packages -----------------------------------------------------------------
 
-required_packages <- c("readr", "dplyr", "tidyr", "splines", "broom", "tibble","rlang")
+required_packages <- c("readr", "dplyr", "tidyr", "broom", "tibble", "rlang")
 
 missing_packages <- required_packages[
   !vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)
@@ -23,7 +23,6 @@ if (length(missing_packages) > 0) {
 library(readr)
 library(dplyr)
 library(tidyr)
-library(splines)
 library(broom)
 library(tibble)
 library(rlang)
@@ -195,9 +194,9 @@ model_crude <- glm(
   family = binomial(link = "logit")
 )
 
-model_adjusted <- glm(
+model_adjusted <- glm( 
   advanced_stage ~ race_ethnicity +
-    ns(age_model, df = 4) + sex + year,
+    age_model + sex + year,
   data = analysis_seer,
   family = binomial(link = "logit")
 )
@@ -240,8 +239,7 @@ write.csv(
 # 5. Interaction analyses ------------------------------------------------------
 
 model_interaction_sex <- glm(
-  advanced_stage ~ race_ethnicity * sex +
-    ns(age_model, df = 4) + year,
+  advanced_stage ~ race_ethnicity * sex + age_model + year,
   data = analysis_seer,
   family = binomial(link = "logit")
 )
@@ -254,7 +252,7 @@ test_interaction_sex <- anova(
 
 model_interaction_period <- glm(
   advanced_stage ~ race_ethnicity * period +
-    ns(age_model, df = 4) + sex + year,
+    age_model + sex + year,
   data = analysis_seer,
   family = binomial(link = "logit")
 )
@@ -291,14 +289,14 @@ write.csv(table3_interactions, "results/table3a_interaction_tests.csv",
 
 model_female <- glm(
   advanced_stage ~ race_ethnicity +
-    ns(age_model, df = 4) + year,
+    age_model + year,
   data = subset(analysis_seer, sex == "Female"),
   family = binomial(link = "logit")
 )
 
 model_male <- glm(
   advanced_stage ~ race_ethnicity +
-    ns(age_model, df = 4) + year,
+    age_model + year,
   data = subset(analysis_seer, sex == "Male"),
   family = binomial(link = "logit")
 )
@@ -355,7 +353,7 @@ analysis_no2020 <- subset(analysis_seer, year != 2020)
 
 model_no2020 <- glm(
   advanced_stage ~ race_ethnicity +
-    ns(age_model, df = 4) + sex + year,
+    age_model + sex + year,
   data = analysis_no2020,
   family = binomial(link = "logit")
 )
@@ -372,7 +370,7 @@ analysis_histology8500 <- subset(analysis_seer, histology == "8500")
 
 model_histology8500 <- glm(
   advanced_stage ~ race_ethnicity +
-    ns(age_model, df = 4) + sex + year,
+    age_model + sex + year,
   data = analysis_histology8500,
   family = binomial(link = "logit")
 )
